@@ -1,31 +1,14 @@
-import {useEffect, useState} from 'react';
 import '../styles/Bar.css'
-import axios from 'axios';
+import { Link, useLocation } from 'react-router-dom';
 
 const Bar = () => {
-
-    const [serverIp, setServerIp] = useState('');
-    const [clientIp, setClientIp] = useState('');
-
-    useEffect(() => {
-        const fetchIP = async () => {
-            try {
-                const response = await axios.get('https://api.ipify.org?format=json');
-                setClientIp(response.data.ip);
-                const dnsResponse = await axios.get('https://dns.google/resolve?name=github.io');
-                const githubIp = dnsResponse.data.Answer[0].data;
-                setServerIp(githubIp);
-            } catch (error) {
-                console.error(error);
-            }
-        };
-        fetchIP();
-    }, []);
+    const { pathname } = useLocation();
+    const currentPath = pathname === '/' ? '~' : `~${pathname}`;
 
     return (
-        <nav>
-            <a href={`${process.env.PUBLIC_URL}/#/`}><p>{'adamlipian@'.concat(serverIp)}</p></a>
-            <p>{clientIp}</p>
+        <nav className="top-bar" aria-label="Main navigation">
+            <Link to="/" className="bar-home">adam@portfolio:{currentPath}$</Link>
+            <span className="bar-role">Software Engineer<span className="bar-location"> - Warsaw, PL</span></span>
         </nav>
     );
 };
